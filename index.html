@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="warm">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Bloom — Pregnancy Journey</title>
+  <meta name="description" content="Premium interactive visualization of fetal development. Scientifically accurate, emotionally warm.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ═══ INTRO SCREEN ═══ -->
+  <div id="introScreen" class="intro">
+    <canvas id="introCanvas" class="intro-canvas"></canvas>
+    <div class="intro-content">
+      <div class="intro-icon">
+        <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="20" r="8" stroke="currentColor" stroke-width="1.2" opacity=".6"/><ellipse cx="24" cy="32" rx="12" ry="10" stroke="currentColor" stroke-width="1.2" opacity=".4"/><circle cx="24" cy="20" r="2" fill="currentColor" opacity=".3"/></svg>
+      </div>
+      <h1 class="intro-title">Bloom</h1>
+      <p class="intro-sub">Pregnancy Journey</p>
+
+      <!-- Optional date input -->
+      <div class="date-input-group">
+        <label class="date-label" for="startDateInput">Start date of Week 1 (optional)</label>
+        <label class="date-label date-label-ru">Дата начала 1-й недели (необязательно)</label>
+        <input type="date" id="startDateInput" class="date-input" />
+      </div>
+
+      <button id="startBtn" class="intro-btn">
+        <span>Start Your Pregnancy Journey</span>
+        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 3l7 7-7 7M3 10h14" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+      </button>
+      <p class="intro-footnote">
+        Scientifically accurate fetal development experience<br>
+        <span class="intro-footnote-ru">Научно точная визуализация развития малыша</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- ═══ MAIN APP ═══ -->
+  <div id="app" class="app hidden">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <button id="themeToggle" class="icon-btn" aria-label="Theme">
+        <svg class="ico-theme" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <span id="themeName" class="theme-name">Dark</span>
+      <div class="topbar-spacer"></div>
+      <button id="soundToggle" class="icon-btn" aria-label="Sound">
+        <svg class="ico-sound-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>
+        <svg class="ico-sound-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-top">
+        <span class="header-label">Week</span>
+        <span id="weekNumber" class="week-number">12</span>
+      </div>
+      <div id="weekDateLine" class="week-date-line" style="display:none">
+        <span id="weekDateText" class="week-date-text"></span>
+      </div>
+      <div class="header-meta">
+        <span id="trimesterBadge" class="trimester-badge">Second Trimester</span>
+        <span class="dot">·</span>
+        <span id="monthLabel" class="month-label">Month 3</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+        <div id="progressGlow" class="progress-glow"></div>
+      </div>
+    </header>
+
+    <!-- Canvas Visualization -->
+    <div class="viz-container">
+      <canvas id="fetusCanvas"></canvas>
+      <div class="viz-glow"></div>
+    </div>
+
+    <!-- Timeline Slider (moved here — between viz and info) -->
+    <div class="timeline-section">
+      <div class="timeline-controls">
+        <button id="playBtn" class="play-btn" aria-label="Autoplay">
+          <svg class="play-icon" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+        </button>
+        <span class="timeline-label">Pregnancy Journey</span>
+      </div>
+      <div class="slider-container">
+        <div class="slider-track" id="sliderTrack">
+          <div class="slider-fill" id="sliderFill"></div>
+          <div class="slider-thumb" id="sliderThumb">
+            <div class="thumb-ring"></div>
+            <div class="thumb-label" id="thumbLabel">W12</div>
+          </div>
+        </div>
+        <div class="slider-labels"><span>1</span><span>10</span><span>20</span><span>30</span><span>40</span></div>
+      </div>
+    </div>
+
+    <!-- Info Card -->
+    <div class="info-card" id="infoCard">
+      <div class="info-stats">
+        <div class="stat"><span class="stat-value" id="fetalSize">6.1 cm</span><span class="stat-label">Length</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-value" id="fetalWeight">14 g</span><span class="stat-label">Weight</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat stat-size"><div class="size-icon" id="sizeIcon"></div><span class="stat-label" id="sizeNameEN">Lime</span><span class="stat-label stat-label-ru" id="sizeNameRU">Лайм</span></div>
+      </div>
+      <p class="info-desc" id="descEN"></p>
+      <p class="info-desc info-desc-ru" id="descRU"></p>
+      <div class="info-highlight" id="infoHighlight">
+        <span class="highlight-dot"></span>
+        <span id="highlightText"></span>
+      </div>
+      <!-- Expandable detail -->
+      <button class="expand-btn" id="expandBtn">
+        <span>Detailed development · Подробнее</span>
+        <svg class="expand-arrow" viewBox="0 0 20 20" fill="currentColor"><path d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"/></svg>
+      </button>
+      <div class="expand-content" id="expandContent">
+        <p id="detailTextEN"></p>
+        <p class="detail-ru" id="detailTextRU"></p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="data-ru.js"></script>
+  <script src="icons.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
